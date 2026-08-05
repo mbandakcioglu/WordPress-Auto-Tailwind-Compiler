@@ -87,7 +87,7 @@ function watc_sanitize_options( $input ) {
 	$sanitized['output_css']          = isset( $input['output_css'] ) ? sanitize_text_field( trim( wp_unslash( $input['output_css'] ) ) ) : '';
 	$sanitized['binary_path']         = isset( $input['binary_path'] ) ? sanitize_text_field( trim( wp_unslash( $input['binary_path'] ) ) ) : '';
 	$sanitized['minify']              = ! empty( $input['minify'] ) ? 1 : 0;
-	$sanitized['custom_theme_config'] = isset( $input['custom_theme_config'] ) ? trim( wp_unslash( $input['custom_theme_config'] ) ) : '';
+	$sanitized['custom_theme_config'] = isset( $input['custom_theme_config'] ) ? wp_strip_all_tags( trim( wp_unslash( $input['custom_theme_config'] ) ) ) : '';
 	return $sanitized;
 }
 
@@ -206,6 +206,10 @@ function watc_add_admin_menu() {
 add_action( 'admin_menu', 'watc_add_admin_menu' );
 
 function watc_render_admin_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'wp-auto-tailwind-compiler' ) );
+	}
+
 	if ( isset( $_POST['watc_download_binary'] ) && check_admin_referer( 'watc_download_action', 'watc_download_nonce' ) ) {
 		$download_res = watc_download_cli_binary();
 		if ( is_wp_error( $download_res ) ) {
@@ -218,7 +222,7 @@ function watc_render_admin_page() {
 	if ( isset( $_POST['watc_compile_now'] ) && check_admin_referer( 'watc_compile_action', 'watc_compile_nonce' ) ) {
 		$result = watc_compile_tailwind();
 		if ( $result !== false ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . sprintf( esc_html__( 'Tailwind CSS compiled successfully in %d ms!', 'wp-auto-tailwind-compiler' ), $result ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . sprintf( esc_html__( 'Tailwind CSS compiled successfully in %d ms!', 'wp-auto-tailwind-compiler' ), esc_html( $result ) ) . '</p></div>';
 		} else {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Tailwind CSS compilation failed or is disabled.', 'wp-auto-tailwind-compiler' ) . '</p></div>';
 		}
@@ -257,11 +261,11 @@ function watc_render_admin_page() {
 				<tbody>
 					<tr>
 						<td><strong><?php esc_html_e( 'Local Environment', 'wp-auto-tailwind-compiler' ); ?></strong></td>
-						<td><?php echo $is_local ? '✅ <span style="color:green;">Yes</span>' : '❌ <span style="color:red;">No (Production mode)</span>'; ?></td>
+						<td><?php echo wp_kses_post( $is_local ? '✅ <span style="color:green;">Yes</span>' : '❌ <span style="color:red;">No (Production mode)</span>' ); ?></td>
 					</tr>
 					<tr>
 						<td><strong><?php esc_html_e( 'WP_DEBUG Enabled', 'wp-auto-tailwind-compiler' ); ?></strong></td>
-						<td><?php echo $is_debug ? '✅ <span style="color:green;">Yes</span>' : 'ℹ️ <span style="color:gray;">No</span>'; ?></td>
+						<td><?php echo wp_kses_post( $is_debug ? '✅ <span style="color:green;">Yes</span>' : 'ℹ️ <span style="color:gray;">No</span>' ); ?></td>
 					</tr>
 					<tr>
 						<td><strong><?php esc_html_e( 'Tailwind Binary Executable', 'wp-auto-tailwind-compiler' ); ?></strong></td>
