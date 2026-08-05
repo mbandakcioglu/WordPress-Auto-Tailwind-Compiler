@@ -12,6 +12,18 @@
 
 ---
 
+## 💡 For Custom Theme Developers
+
+If you are developing a custom WordPress theme, **WP Auto Tailwind Compiler** completely eliminates the need for Node.js build pipelines, `package.json`, or committing heavy `node_modules` folders to your theme repository.
+
+### Why Custom Theme Developers Love This Plugin:
+- 🚀 **Zero-Setup Environment**: Team members or clients can clone your theme repository, activate this plugin, and immediately start developing without running `npm install` or `npm run watch`.
+- 📁 **Clean Theme Repositories**: Keep your custom theme codebase clean and lightweight by eliminating NPM configuration overhead and build scripts.
+- 🎯 **Theme-Agnostic Flexibility**: Works with any custom theme directory structure. Simply select your source `input.css` file from the auto-scanned theme files dropdown.
+- 🎨 **Dynamic `@theme` Customization**: Easily prototype or adjust design system tokens (colors, fonts, radii) directly from WP Admin without modifying source CSS files.
+
+---
+
 ## ✨ Features
 
 - 🚀 **NPM & Node.js Free**: Uses the official Standalone Tailwind CSS CLI executable binary.
@@ -43,18 +55,6 @@
    ```
 2. Go to **WP Admin > Plugins** and click **Activate** under **WP Auto Tailwind Compiler**.
 3. Navigate to **WP Admin > Settings > Tailwind Compiler** to configure your setup.
-
----
-
-## 💡 For Custom Theme Developers
-
-If you are developing a custom WordPress theme, **WP Auto Tailwind Compiler** completely eliminates the need for Node.js build pipelines, `package.json`, or committing heavy `node_modules` folders to your theme repository.
-
-### Why Custom Theme Developers Love This Plugin:
-- 🚀 **Zero-Setup Environment**: Team members or clients can clone your theme repository, activate this plugin, and immediately start developing without running `npm install` or `npm run watch`.
-- 📁 **Clean Theme Repositories**: Keep your custom theme codebase clean and lightweight by eliminating NPM configuration overhead and build scripts.
-- 🎯 **Theme-Agnostic Flexibility**: Works with any custom theme directory structure. Simply select your source `input.css` file from the auto-scanned theme files dropdown.
-- 🎨 **Dynamic `@theme` Customization**: Easily prototype or adjust design system tokens (colors, fonts, radii) directly from WP Admin without modifying source CSS files.
 
 ---
 
