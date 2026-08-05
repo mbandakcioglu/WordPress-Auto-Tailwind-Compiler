@@ -15,7 +15,7 @@
 ## ✨ Features
 
 - 🚀 **NPM & Node.js Free**: Uses the official Standalone Tailwind CSS CLI executable binary.
-- ⚡ **Refresh-Driven Local Auto-Compile**: Automatically re-compiles `main.css` when you refresh your browser in local development mode (`WP_DEBUG = true`).
+- ⚡ **Refresh-Driven Local Auto-Compile**: Automatically re-compiles `main.css` when you refresh your browser in local development environments (`.local`, `.test`, `localhost`, etc.).
 - 📁 **Active Theme CSS Picker**: Auto-scans your active theme for `.css` files and provides a 1-click dropdown selector in WP Admin.
 - 🎨 **Custom `@theme` & Design System UI**: Define custom `@theme` rules, `:root` CSS variables, `@layer base`, and `@layer utilities` directly from WP Admin without modifying source files.
 - 🔘 **1-Click "Compile Now" Button**: Trigger instant compilation on-demand in local, staging, or production environments.
@@ -123,10 +123,10 @@ add_filter( 'watc_binary_path', function( $path ) {
 
 ## 🚀 Production vs. Local Development Workflow
 
-- **Local Development (`WP_DEBUG = true`)**:
+- **Local Development Environment (`.local`, `.test`, `localhost`, etc.)**:
   Automatic per-request compilation is active. Simply edit your theme files or `@theme` config and refresh your browser. The plugin detects changes and compiles in the background (~400ms).
 
-- **Production / Staging (`WP_DEBUG = false`)**:
+- **Production / Staging Environment**:
   Automatic per-request compilation is **disabled** to ensure **0ms performance overhead** for site visitors. When you update theme files or `@theme` settings in production, simply go to **WP Admin > Settings > Tailwind Compiler** and click the **"Compile Tailwind CSS Now"** button to trigger instant on-demand compilation.
 
 ---

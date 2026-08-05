@@ -261,7 +261,7 @@ function watc_render_admin_page() {
 					</tr>
 					<tr>
 						<td><strong><?php esc_html_e( 'WP_DEBUG Enabled', 'wp-auto-tailwind-compiler' ); ?></strong></td>
-						<td><?php echo $is_debug ? '✅ <span style="color:green;">Yes</span>' : '❌ <span style="color:orange;">No (Compilation disabled)</span>'; ?></td>
+						<td><?php echo $is_debug ? '✅ <span style="color:green;">Yes</span>' : 'ℹ️ <span style="color:gray;">No</span>'; ?></td>
 					</tr>
 					<tr>
 						<td><strong><?php esc_html_e( 'Tailwind Binary Executable', 'wp-auto-tailwind-compiler' ); ?></strong></td>

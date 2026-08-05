@@ -5,6 +5,7 @@
 bin/tailwindcss
 bin/.watc-*
 
-# System OS files
+# System OS & IDE files
 .DS_Store
 Thumbs.db
+.vscode/

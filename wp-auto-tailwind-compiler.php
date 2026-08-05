@@ -213,8 +213,7 @@ function watc_is_local_environment() {
 
 function watc_is_enabled() {
 	$options = watc_get_options();
-	$is_debug = defined( 'WP_DEBUG' ) && WP_DEBUG;
-	$enabled = $is_debug && watc_is_local_environment() && ! empty( $options['enabled'] );
+	$enabled = watc_is_local_environment() && ! empty( $options['enabled'] );
 	return apply_filters( 'watc_enabled', $enabled );
 }
 
