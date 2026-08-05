@@ -39,7 +39,7 @@
 1. Download or clone this repository into your WordPress plugins directory:
    ```bash
    cd wp-content/plugins/
-   git clone https://github.com/your-username/wp-auto-tailwind-compiler.git
+   git clone https://github.com/mbandakcioglu/WordPress-Auto-Tailwind-Compiler.git
    ```
 2. Go to **WP Admin > Plugins** and click **Activate** under **WP Auto Tailwind Compiler**.
 3. Navigate to **WP Admin > Settings > Tailwind Compiler** to configure your setup.
