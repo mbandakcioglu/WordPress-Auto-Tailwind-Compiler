@@ -50,28 +50,13 @@
 
 ### 1. Basic Theme Setup
 
-In your active theme, create a source CSS file (e.g. `assets/css/src/input.css`) with the following content:
+1. In your active theme, create a source CSS file (e.g. `assets/css/src/input.css`) with:
 
 ```css
 @import "tailwindcss";
 ```
 
-In your theme's `functions.php`, enqueue the compiled output file:
-
-```php
-function my_theme_enqueue_styles() {
-    $css_path = get_stylesheet_directory() . '/assets/css/main.css';
-    if ( file_exists( $css_path ) ) {
-        wp_enqueue_style(
-            'my-theme-main',
-            get_stylesheet_directory_uri() . '/assets/css/main.css',
-            array(),
-            filemtime( $css_path )
-        );
-    }
-}
-add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles' );
-```
+2. **Zero PHP Code Required**: The plugin automatically handles compiling and enqueuing the output CSS file (`main.css`) onto your site's frontend with dynamic cache-busting (`?v=<mtime>`) versioning! You do not need to add any code to your theme's `functions.php`.
 
 ### 2. Admin Settings Panel
 
