@@ -121,6 +121,16 @@ add_filter( 'watc_binary_path', function( $path ) {
 
 ---
 
+## 🚀 Production vs. Local Development Workflow
+
+- **Local Development (`WP_DEBUG = true`)**:
+  Automatic per-request compilation is active. Simply edit your theme files or `@theme` config and refresh your browser. The plugin detects changes and compiles in the background (~400ms).
+
+- **Production / Staging (`WP_DEBUG = false`)**:
+  Automatic per-request compilation is **disabled** to ensure **0ms performance overhead** for site visitors. When you update theme files or `@theme` settings in production, simply go to **WP Admin > Settings > Tailwind Compiler** and click the **"Compile Tailwind CSS Now"** button to trigger instant on-demand compilation.
+
+---
+
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/mbandakcioglu/WordPress-Auto-Tailwind-Compiler/issues).
