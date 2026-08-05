@@ -123,7 +123,7 @@ add_filter( 'watc_binary_path', function( $path ) {
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/your-username/wp-auto-tailwind-compiler/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/mbandakcioglu/WordPress-Auto-Tailwind-Compiler/issues).
 
 ---
 
