@@ -1,0 +1,10 @@
+# Logs
+*.log
+
+# Binary executables & temp files
+bin/tailwindcss
+bin/.watc-*
+
+# System OS files
+.DS_Store
+Thumbs.db

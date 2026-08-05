@@ -1,0 +1,147 @@
+# WP Auto Tailwind Compiler
+
+> **NPM-free, refresh-driven Standalone Tailwind CSS v4 compiler for WordPress themes.**
+
+[![WordPress](https://img.shields.io/badge/WordPress-5.5%2B-blue.svg)](https://wordpress.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0%2B-38bdf8.svg)](https://tailwindcss.com)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**WP Auto Tailwind Compiler** is a lightweight, zero-dependency WordPress plugin that automatically compiles Tailwind CSS v4 directly inside your WordPress environment without requiring Node.js, NPM, Webpack, or Build scripts.
+
+![WP Auto Tailwind Compiler Settings Preview](assets/settings-preview.png)
+
+---
+
+## ✨ Features
+
+- 🚀 **NPM & Node.js Free**: Uses the official Standalone Tailwind CSS CLI executable binary.
+- ⚡ **Refresh-Driven Local Auto-Compile**: Automatically re-compiles `main.css` when you refresh your browser in local development mode (`WP_DEBUG = true`).
+- 📁 **Active Theme CSS Picker**: Auto-scans your active theme for `.css` files and provides a 1-click dropdown selector in WP Admin.
+- 🎨 **Custom `@theme` & Design System UI**: Define custom `@theme` rules, `:root` CSS variables, `@layer base`, and `@layer utilities` directly from WP Admin without modifying source files.
+- 🔘 **1-Click "Compile Now" Button**: Trigger instant compilation on-demand in local, staging, or production environments.
+- 🖥️ **Cross-Platform & Multi-OS Support**: Automatic binary detection for macOS, Linux, and Windows.
+- 🛠️ **Custom CLI Executable Path**: Override the binary path to use any custom or updated Tailwind CLI version (e.g. v4.5+ or v5).
+- 🏷️ **Dynamic Version Detection**: Displays the exact active Tailwind CLI version (`v4.3.3`) in the System Status panel.
+- 🔒 **Production Safe**: 0ms performance overhead for visitors on live production sites.
+
+---
+
+## 📋 Requirements
+
+- **WordPress**: 5.5 or higher
+- **PHP**: 7.4 or higher (`exec` or `shell_exec` enabled)
+- **Active Theme**: A theme containing a Tailwind input CSS file (e.g. `assets/css/src/input.css` containing `@import "tailwindcss";`).
+
+---
+
+## 📦 Installation
+
+1. Download or clone this repository into your WordPress plugins directory:
+   ```bash
+   cd wp-content/plugins/
+   git clone https://github.com/your-username/wp-auto-tailwind-compiler.git
+   ```
+2. Go to **WP Admin > Plugins** and click **Activate** under **WP Auto Tailwind Compiler**.
+3. Navigate to **WP Admin > Settings > Tailwind Compiler** to configure your setup.
+
+---
+
+## ⚙️ Configuration & Usage Guide
+
+### 1. Basic Theme Setup
+
+In your active theme, create a source CSS file (e.g. `assets/css/src/input.css`) with the following content:
+
+```css
+@import "tailwindcss";
+```
+
+In your theme's `functions.php`, enqueue the compiled output file:
+
+```php
+function my_theme_enqueue_styles() {
+    $css_path = get_stylesheet_directory() . '/assets/css/main.css';
+    if ( file_exists( $css_path ) ) {
+        wp_enqueue_style(
+            'my-theme-main',
+            get_stylesheet_directory_uri() . '/assets/css/main.css',
+            array(),
+            filemtime( $css_path )
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles' );
+```
+
+### 2. Admin Settings Panel
+
+Go to **Settings > Tailwind Compiler**:
+
+- **Enable Auto-Compile**: Enable automatic per-request compilation in local dev mode.
+- **Input CSS Path**: Select your source CSS file from the detected theme files dropdown or enter a custom path.
+- **Output CSS Path**: Specify where the compiled CSS should be saved (Default: `assets/css/main.css`).
+- **Minify Output**: Pass `--minify` flag to Tailwind CLI for compressed production output.
+- **Custom `@theme` Config**: Add custom Tailwind v4 tokens, CSS variables, and layer rules.
+- **Custom Executable Path**: Optionally set a path to a custom Tailwind CLI binary.
+
+---
+
+## 🎨 Custom `@theme` Example (Dark Mode & Tokens)
+
+Paste the following in the **Tailwind Custom `@theme` Config** textarea to create custom design system tokens:
+
+```css
+@theme {
+  --color-brand: #3b82f6;
+  --color-brand-dark: #1d4ed8;
+  --color-bg-page: #090d16;
+  --color-bg-surface: #111827;
+  --color-text-heading: #f9fafb;
+  --color-text-body: #d1d5db;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-heading);
+  }
+}
+```
+
+---
+
+## 🔌 Developer Hooks & Filters
+
+Customize plugin behavior programmatically via WordPress filters:
+
+```php
+// Force local development mode detection on custom staging domains
+add_filter( 'watc_is_local', function( $is_local ) {
+    return true;
+} );
+
+// Override input CSS path
+add_filter( 'watc_input_css_path', function( $path ) {
+    return get_stylesheet_directory() . '/css/custom-input.css';
+} );
+
+// Override binary path to use a system-installed Tailwind CLI
+add_filter( 'watc_binary_path', function( $path ) {
+    return '/usr/local/bin/tailwindcss';
+} );
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/your-username/wp-auto-tailwind-compiler/issues).
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for details.
