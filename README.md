@@ -1,4 +1,4 @@
-# WP Auto Tailwind Compiler
+# Wordpress Auto Tailwind Compiler
 
 > **NPM-free, refresh-driven Standalone Tailwind CSS v4 compiler for WordPress themes.**
 
